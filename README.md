@@ -28,11 +28,14 @@ corpus. PCC is both.
   implementation; `python python/test_corpus.py` runs the same corpus. Two
   independent implementations reproducing every verdict is the cross-language
   conformance evidence — and a check on the spec itself.
-- **[`survey/`](survey/)** — the corpus run against real shipping libraries.
-  [`RESULTS.md`](survey/RESULTS.md) shows `tarfile`'s `data` filter and
-  `pathvalidate` have near-complementary blind spots: one does containment but
-  no name hygiene, the other the reverse — and both miss 8.3 short names and
-  overlong components. No single library covers the hazard set.
+- **[`survey/`](survey/)** — the corpus run against six real shipping libraries
+  (`tarfile`, `filepath-securejoin`, `os.Root`, `pathvalidate`,
+  `sanitize-filename`, and a hand-rolled `path.resolve` guard).
+  [`RESULTS.md`](survey/RESULTS.md) is the matrix: containment tools do no name
+  hygiene and are blind to Windows path syntax; name validators do no
+  containment; and a handful of hazards (bidi/zero-width characters, 8.3 short
+  names) fall through **every** library tested. No single library covers the
+  hazard set — which is what a shared corpus is for.
 
 ## Run conformance (any language)
 
