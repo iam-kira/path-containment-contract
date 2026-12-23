@@ -28,6 +28,11 @@ corpus. PCC is both.
   implementation; `python python/test_corpus.py` runs the same corpus. Two
   independent implementations reproducing every verdict is the cross-language
   conformance evidence — and a check on the spec itself.
+- **[`survey/`](survey/)** — the corpus run against real shipping libraries.
+  [`RESULTS.md`](survey/RESULTS.md) shows `tarfile`'s `data` filter and
+  `pathvalidate` have near-complementary blind spots: one does containment but
+  no name hygiene, the other the reverse — and both miss 8.3 short names and
+  overlong components. No single library covers the hazard set.
 
 ## Run conformance (any language)
 
