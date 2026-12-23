@@ -5,8 +5,8 @@ on:
   pull_request:
 
 jobs:
-  test:
-    name: go test (${{ matrix.os }})
+  go:
+    name: go (${{ matrix.os }})
     strategy:
       fail-fast: false
       matrix:
@@ -23,3 +23,17 @@ jobs:
           cache: false
       - run: go mod tidy
       - run: go test -v ./...
+
+  python:
+    name: python (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python python/test_corpus.py

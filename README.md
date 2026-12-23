@@ -24,6 +24,10 @@ corpus. PCC is both.
   expected verdict and reason.
 - **[`go/`](go/)** — the Go reference implementation; `go test ./...` runs the
   full corpus against it.
+- **[`python/`](python/)** — an independent, stdlib-only Python reference
+  implementation; `python python/test_corpus.py` runs the same corpus. Two
+  independent implementations reproducing every verdict is the cross-language
+  conformance evidence — and a check on the spec itself.
 
 ## Run conformance (any language)
 
