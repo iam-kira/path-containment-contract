@@ -1,0 +1,9 @@
+{
+  "name": "pcc-survey-node",
+  "private": true,
+  "type": "module",
+  "description": "PCC Phase 2 survey adapters (Node): sanitize-filename and a hand-rolled path.resolve guard.",
+  "dependencies": {
+    "sanitize-filename": "^1.6.3"
+  }
+}

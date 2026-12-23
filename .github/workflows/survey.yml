@@ -1,0 +1,41 @@
+name: survey
+
+# Phase 2 cross-library survey. Separate from the conformance workflow on
+# purpose: it depends on third-party libraries (pathvalidate, sanitize-filename,
+# filepath-securejoin) whose behaviour can change, and that must never turn the
+# conformance badge red. Regenerates survey/RESULTS.md and uploads it.
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r survey/requirements.txt
+      - name: Go adapters
+        working-directory: survey/adapters/go
+        run: go mod tidy && go run .
+      - name: Node adapters
+        working-directory: survey/adapters/node
+        run: npm install && node run.mjs
+      - name: Combine into RESULTS.md
+        run: python survey/run_survey.py
+      - name: Show results
+        run: cat survey/RESULTS.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: survey-results
+          path: survey/RESULTS.md
