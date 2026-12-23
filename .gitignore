@@ -1,0 +1,8 @@
+# Internal planning notes (not for publication)
+BUILD-PLAN.md
+
+# Go build/test binaries
+*.exe
+/go/pcc
+*.test
+*.out
