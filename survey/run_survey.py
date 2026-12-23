@@ -32,6 +32,7 @@ import json
 import os
 import platform as _platform
 import sys
+import tempfile
 
 _BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(_BASE, "python"))
@@ -48,7 +49,10 @@ except ImportError:
     _PV_VERSION = None
 
 CORPUS = os.path.join(_BASE, "vectors", "lexical.json")
-DEST = "/root"  # root is only used to assemble the resolved path; verdicts are root-independent
+DEST = "/root"  # for PCC: root only assembles the resolved path; verdicts are root-independent
+# tarfile's data filter touches the filesystem (realpath/commonpath), so it needs a
+# real, accessible root — not an unreadable path like /root on a CI runner.
+_TAR_DEST = tempfile.mkdtemp(prefix="pcc-survey-tar-")
 
 CONTAINMENT = {pcc.E_PARENT_TRAVERSAL, pcc.E_ABSOLUTE, pcc.E_DRIVE_ABSOLUTE,
                pcc.E_DRIVE_RELATIVE, pcc.E_ROOT_RELATIVE, pcc.E_UNC, pcc.E_NAMESPACE_PREFIX}
@@ -95,10 +99,10 @@ def tarfile_eval(name_str):
     ti.type = tarfile.REGTYPE
     ti.size = 0
     try:
-        return "accept", tarfile.data_filter(ti, DEST).name
-    except tarfile.FilterError:
-        return "reject", None
-    except Exception:
+        return "accept", tarfile.data_filter(ti, _TAR_DEST).name
+    except (tarfile.FilterError, ValueError, OSError):
+        # FilterError = unsafe; ValueError/OSError = unrepresentable/invalid name
+        # (e.g. NUL, or a Windows namespace path) -> would not extract.
         return "reject", None
 
 

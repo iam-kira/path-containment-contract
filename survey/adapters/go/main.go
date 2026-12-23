@@ -21,8 +21,6 @@ import (
 	securejoin "github.com/cyphar/filepath-securejoin"
 )
 
-const root = "/root"
-
 type vector struct {
 	ID       string `json:"id"`
 	Mode     string `json:"mode"`
@@ -56,7 +54,8 @@ func accept(surviving []byte) decision {
 }
 
 // filepath-securejoin: resolves and *clamps* an untrusted path inside root.
-func securejoinDecision(name []byte) decision {
+// root must be a real, accessible directory (SecureJoin lstat-walks it).
+func securejoinDecision(root string, name []byte) decision {
 	res, err := securejoin.SecureJoin(root, string(name))
 	if err != nil {
 		return decision{Decision: "reject"}
@@ -113,7 +112,7 @@ func main() {
 			continue
 		}
 		b := inputBytes(v)
-		sj[v.ID] = securejoinDecision(b)
+		sj[v.ID] = securejoinDecision(dir, b)
 		osr[v.ID] = osRootDecision(dir, b)
 	}
 
