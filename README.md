@@ -1,5 +1,7 @@
 # Path Containment Contract (PCC)
 
+[![conformance](https://github.com/iam-kira/path-containment-contract/actions/workflows/conformance.yml/badge.svg)](https://github.com/iam-kira/path-containment-contract/actions/workflows/conformance.yml)
+
 One cross-platform, cross-language contract — plus a shared conformance corpus —
 for safely resolving an **untrusted path or filename** under a **trusted root**.
 
