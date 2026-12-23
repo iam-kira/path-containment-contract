@@ -262,15 +262,20 @@ def _write_report(results, n_inputs, n_hazards, universal):
 
     L.append("## Reading this\n")
     L.append(
-        "Containment tools (`tarfile` data filter, `filepath-securejoin`, `os.Root`) "
-        "drive containment misses toward zero but do **no** name hygiene — reserved "
-        "device names, alternate data streams, trailing dot/space and 8.3 aliases all "
-        "survive. Name validators (`pathvalidate`, `sanitize-filename`) are the mirror "
-        "image: they clean names but perform **no** containment, so traversal and "
-        "rooted paths pass through (or, for `sanitize-filename`, the whole path is "
-        "flattened into one mangled component). The hand-rolled `path.resolve` guard is "
-        "the common copy-pasted pattern and shows its own failure mode. No single "
-        "library spans both axes — which is the argument for one shared corpus.\n")
+        "The containment tools (`tarfile` data filter, `filepath-securejoin`, "
+        "`os.Root`) reject POSIX-style traversal and absolute paths, but on this Linux "
+        "reading they are blind along two axes. **Windows path syntax** — backslash "
+        "separators, drive letters, UNC shares and `\\\\?\\` device namespaces — is "
+        "treated as ordinary characters, so a path that escapes on a Windows target "
+        "passes straight through. And they do **no name hygiene**, so reserved device "
+        "names, alternate data streams, trailing dot/space and 8.3 aliases survive. The "
+        "name validators (`pathvalidate`, `sanitize-filename`) are the mirror image: "
+        "they clean names but perform **no containment**, so `../` traversal and rooted "
+        "paths pass through — and `sanitize-filename` instead flattens the whole path "
+        "into one mangled component. The hand-rolled `path.resolve` guard, the common "
+        "copy-pasted pattern, catches only forward-slash POSIX escapes. The hazards "
+        "listed above under *missed by every library* fall through all six. No single "
+        "library spans the hazard set — which is the argument for one shared corpus.\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
     print(f"wrote {out}")
