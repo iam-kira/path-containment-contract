@@ -274,8 +274,9 @@ def _write_report(results, n_inputs, n_hazards, universal):
         "paths pass through — and `sanitize-filename` instead flattens the whole path "
         "into one mangled component. The hand-rolled `path.resolve` guard, the common "
         "copy-pasted pattern, catches only forward-slash POSIX escapes. The hazards "
-        "listed above under *missed by every library* fall through all six. No single "
-        "library spans the hazard set — which is the argument for one shared corpus.\n")
+        "listed above under *missed by every library* fall through every library "
+        "tested. No single library spans the hazard set — which is the argument for "
+        "one shared corpus.\n")
     with open(out, "w", encoding="utf-8") as f:
         f.write("\n".join(L))
     print(f"wrote {out}")
