@@ -31,6 +31,9 @@ jobs:
       - name: Node adapters
         working-directory: survey/adapters/node
         run: npm install && node run.mjs
+      - name: Rust adapter (libpathrs, Linux-only)
+        working-directory: survey/adapters/rust
+        run: cargo run --quiet
       - name: Combine into RESULTS.md
         run: python survey/run_survey.py
       - name: Show results

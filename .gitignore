@@ -12,3 +12,5 @@ survey/adapters/**/*.decisions.json
 survey/adapters/node/node_modules/
 survey/adapters/node/package-lock.json
 survey/adapters/go/go.sum
+survey/adapters/rust/target/
+survey/adapters/rust/Cargo.lock

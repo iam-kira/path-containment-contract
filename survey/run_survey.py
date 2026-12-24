@@ -263,7 +263,7 @@ def _write_report(results, n_inputs, n_hazards, universal):
     L.append("## Reading this\n")
     L.append(
         "The containment tools (`tarfile` data filter, `filepath-securejoin`, "
-        "`os.Root`) reject POSIX-style traversal and absolute paths, but on this Linux "
+        "`os.Root`, `libpathrs`) reject POSIX-style traversal and absolute paths, but on this Linux "
         "reading they are blind along two axes. **Windows path syntax** — backslash "
         "separators, drive letters, UNC shares and `\\\\?\\` device namespaces — is "
         "treated as ordinary characters, so a path that escapes on a Windows target "

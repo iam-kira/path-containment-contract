@@ -28,9 +28,10 @@ corpus. PCC is both.
   implementation; `python python/test_corpus.py` runs the same corpus. Two
   independent implementations reproducing every verdict is the cross-language
   conformance evidence — and a check on the spec itself.
-- **[`survey/`](survey/)** — the corpus run against six real shipping libraries
-  (`tarfile`, `filepath-securejoin`, `os.Root`, `pathvalidate`,
-  `sanitize-filename`, and a hand-rolled `path.resolve` guard).
+- **[`survey/`](survey/)** — the corpus run against seven real shipping libraries
+  across four languages (`tarfile`, `filepath-securejoin`, `os.Root`,
+  `libpathrs`, `pathvalidate`, `sanitize-filename`, and a hand-rolled
+  `path.resolve` guard).
   [`RESULTS.md`](survey/RESULTS.md) is the matrix: containment tools do no name
   hygiene and are blind to Windows path syntax; name validators do no
   containment; and a handful of hazards (bidi/zero-width characters, 8.3 short
